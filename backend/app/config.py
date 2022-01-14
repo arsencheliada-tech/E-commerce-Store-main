@@ -61,6 +61,10 @@ class Settings(BaseSettings):
 settings = Settings()
 
 # Database configuration
+DATABASE_CONFIG = {
+    "url": settings.database_url,
+    "echo": settings.debug,
+}
 
 # JWT configuration
 
