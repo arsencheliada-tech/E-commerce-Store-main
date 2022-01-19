@@ -69,4 +69,8 @@ DATABASE_CONFIG = {
 # JWT configuration
 
 # API configuration
+API_CONFIG = {
+    "ecommerce_api_url": settings.ecommerce_api_url,
+    "ecommerce_api_key": settings.ecommerce_api_key,
+}
 
