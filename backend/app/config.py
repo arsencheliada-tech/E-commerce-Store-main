@@ -67,6 +67,11 @@ DATABASE_CONFIG = {
 }
 
 # JWT configuration
+JWT_CONFIG = {
+    "secret_key": settings.secret_key,
+    "algorithm": settings.algorithm,
+    "access_token_expire_minutes": settings.access_token_expire_minutes,
+}
 
 # API configuration
 API_CONFIG = {
