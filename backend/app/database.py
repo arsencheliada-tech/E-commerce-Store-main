@@ -1,0 +1,138 @@
+from sqlalchemy import create_engine, text
+from sqlalchemy.orm import sessionmaker
+from app.models import Base
+import os
+
+# Database URL
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:password@postgres:5432/ecommerce")
+
+# Create engine with connection pool settings for Cloud Run
+# Use echo=False to avoid logging all SQL queries
+# Set pool_pre_ping to verify connections before using
+# IMPORTANT: Don't connect immediately - use pool_pre_ping to verify on first use
+
+# Create session factory (only if engine exists)
+
+
+        # Don't raise - allow app to start without database
+
+def init_db():
+    """Initialize database with sample data - non-blocking"""
+    if engine is None or SessionLocal is None:
+        print("⚠️ Warning: Database not configured, skipping initialization", flush=True)
+        return
+    
+    try:
+        create_tables()
+    except Exception as e:
+        print(f"⚠️ Warning: Table creation failed: {e}", flush=True)
+        return  # Don't block startup
+    
+    try:
+        # Import here to avoid circular imports
+        from app.routers.products import mock_products
+        from passlib.context import CryptContext
+        
+        pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+        
+        db = SessionLocal()
+        
+        try:
+            # Check if data already exists
+            from app.models import Product, User
+            
+            if db.query(Product).count() == 0:
+                # Add sample products
+                for product_data in mock_products:
+                    product = Product(
+                        id=product_data["id"],
+                        name=product_data["name"],
+                        description=product_data["description"],
+                        price=product_data["price"],
+                        category=product_data["category"],
+                        image_url=product_data["image_url"],
+                        stock=product_data["stock"],
+                        rating=product_data["rating"]
+                    )
+                    db.add(product)
+            
+            if db.query(User).count() == 0:
+                # Add sample users with hashed passwords
+                sample_users = [
+                    {
+                        "id": "admin_1",
+                        "email": "admin@ecommerce.com",
+                        "name": "Admin User",
+                        "password": "admin123",
+                        "role": "admin"
+                    },
+                    {
+                        "id": "user_1", 
+                        "email": "test@example.com",
+                        "name": "Test User",
+                        "password": "password",
+                        "role": "customer"
+                    }
+                ]
+                
+                for user_data in sample_users:
+                    try:
+                        # Ensure password is a string
+                        password_str = str(user_data["password"])
+                        # Truncate to 72 bytes if needed (bcrypt limit)
+                        # Convert to bytes, truncate, then back to string
+                        password_bytes = password_str.encode('utf-8')
+                        if len(password_bytes) > 72:
+                            password_bytes = password_bytes[:72]
+                            password_str = password_bytes.decode('utf-8', errors='ignore')
+                        
+                        # Hash the password - ensure it's not longer than 72 bytes
+                        # Double-check byte length before hashing
+                        password_bytes_check = password_str.encode('utf-8')
+                        if len(password_bytes_check) > 72:
+                            password_str = password_bytes_check[:72].decode('utf-8', errors='ignore')
+                        
+                        # Hash the password
+                        password_hash = pwd_context.hash(password_str)
+                        
+                        user = User(
+                            id=user_data["id"],
+                            email=user_data["email"],
+                            name=user_data["name"],
+                            password_hash=password_hash,
+                            role=user_data["role"]
+                        )
+                        db.add(user)
+                        print(f"✅ User '{user_data['email']}' added.", flush=True)
+                    except ValueError as ve:
+                        # Handle bcrypt password length error specifically
+                        if "password cannot be longer than 72 bytes" in str(ve):
+                            print(f"⚠️ Password for {user_data['email']} too long, skipping...", flush=True)
+                        else:
+                            print(f"❌ Error adding user '{user_data['email']}': {ve}", flush=True)
+                            import traceback
+                            traceback.print_exc()
+                        # Continue with next user
+                        continue
+                    except Exception as e:
+                        print(f"❌ Error adding user '{user_data['email']}': {e}", flush=True)
+                        import traceback
+                        traceback.print_exc()
+                        # Continue with next user
+                        continue
+            
+            db.commit()
+            print("✅ Database initialized with sample data", flush=True)
+            
+        except Exception as e:
+            print(f"❌ Error initializing database: {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+            db.rollback()
+        finally:
+            db.close()
+    except Exception as e:
+        print(f"⚠️ Warning: Database initialization failed: {e}", flush=True)
+        import traceback
+        traceback.print_exc()
+        # Don't raise - allow app to start
