@@ -12,6 +12,10 @@ DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:password@postgre
 # IMPORTANT: Don't connect immediately - use pool_pre_ping to verify on first use
 
 # Create session factory (only if engine exists)
+if engine:
+    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+else:
+    SessionLocal = None
 
 
         # Don't raise - allow app to start without database
