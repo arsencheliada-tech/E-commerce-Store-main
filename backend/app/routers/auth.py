@@ -41,6 +41,26 @@ class TokenResponse(BaseModel):
     token_type: str
 
 # Mock user storage (replace with database in production)
+users_db = {
+    # Pre-created admin user
+    "admin@ecommerce.com": {
+        "id": "admin_1",
+        "email": "admin@ecommerce.com",
+        "password": "admin123",
+        "first_name": "Admin",
+        "last_name": "User",
+        "role": "admin"
+    },
+    # Pre-created test user
+    "test@example.com": {
+        "id": "user_1",
+        "email": "test@example.com",
+        "password": "password",
+        "first_name": "Test",
+        "last_name": "User",
+        "role": "customer"
+    }
+}
 
 def create_access_token(data: dict):
     to_encode = data.copy()
