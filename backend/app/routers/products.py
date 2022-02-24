@@ -134,6 +134,13 @@ mock_products = [
     }
 ]
 
+mock_categories = [
+    {"id": "1", "name": "Electronics", "description": "Electronic devices and accessories"},
+    {"id": "2", "name": "Clothing", "description": "Fashion and apparel"},
+    {"id": "3", "name": "Home & Garden", "description": "Home improvement and gardening"},
+    {"id": "4", "name": "Sports", "description": "Sports equipment and activewear"},
+    {"id": "5", "name": "Books", "description": "Books and educational materials"}
+]
 
 def _normalize_image_url(raw_url: Optional[str], request: Request) -> Optional[str]:
     """Normalize image URLs to avoid mixed content and host mismatches.
