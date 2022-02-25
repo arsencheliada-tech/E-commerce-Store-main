@@ -347,6 +347,33 @@ async def get_categories(db: Session = Depends(get_db)):
             raise HTTPException(status_code=500, detail=f"Error: {str(e)}")
 
 
+@router.get("/{product_id}", response_model=Product)
+async def get_product(product_id: str, request: Request, db: Session = Depends(get_db)):
+    """Get product by ID"""
+    try:
+        # Find product by ID in database
+        db_product = db.query(ProductModel).filter(ProductModel.id == product_id).first()
+        
+        if not db_product:
+            raise HTTPException(status_code=404, detail="Product not found")
+        
+        product = Product(
+            id=db_product.id,
+            name=db_product.name,
+            description=db_product.description,
+            price=db_product.price,
+            currency="USD",
+            category=db_product.category,
+            image_url=_normalize_image_url(db_product.image_url, request),
+            stock=db_product.stock,
+            rating=db_product.rating,
+            review_count=0
+        )
+        
+        return product
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @router.get("/search/suggestions")
 async def get_search_suggestions(q: str = Query(..., min_length=1)):
