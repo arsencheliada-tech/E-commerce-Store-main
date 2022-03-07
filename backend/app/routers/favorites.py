@@ -10,6 +10,9 @@ from app.models import Favorite, Product, Base
 router = APIRouter()
 
 # Pydantic models
+class FavoriteResponse(BaseModel):
+    product_id: str
+    created_at: str
 
 
 
