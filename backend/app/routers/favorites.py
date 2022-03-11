@@ -15,6 +15,8 @@ class FavoriteResponse(BaseModel):
     created_at: str
 
 
+class FavoriteListResponse(BaseModel):
+    favorites: List[FavoriteProductResponse]
 
 @router.get("/", response_model=List[FavoriteProductResponse])
 async def get_favorites(
