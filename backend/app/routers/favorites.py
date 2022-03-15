@@ -14,6 +14,17 @@ class FavoriteResponse(BaseModel):
     product_id: str
     created_at: str
 
+class FavoriteProductResponse(BaseModel):
+    id: str
+    name: str
+    description: str
+    price: float
+    currency: str
+    category: str
+    image_url: str
+    stock: int
+    rating: float = None
+    review_count: int = None
 
 class FavoriteListResponse(BaseModel):
     favorites: List[FavoriteProductResponse]
