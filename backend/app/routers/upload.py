@@ -18,6 +18,55 @@ ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5MB
 
 
+def upload_to_gcs(file_content: bytes, filename: str) -> str:
+    """Upload file to Google Cloud Storage and return public URL"""
+    try:
+        from google.cloud import storage
+        
+        # Initialize GCS client
+        client = storage.Client()
+        bucket = client.bucket(GCS_BUCKET_NAME)
+        
+        # Create blob
+        blob = bucket.blob(f"uploads/{filename}")
+        
+        # Set content type
+        content_type = "image/jpeg"
+        if filename.endswith(".png"):
+            content_type = "image/png"
+        elif filename.endswith(".gif"):
+            content_type = "image/gif"
+        elif filename.endswith(".webp"):
+            content_type = "image/webp"
+        
+        # Upload file
+        blob.upload_from_string(file_content, content_type=content_type)
+        
+        # Try to make blob publicly readable
+        # This will work even if bucket has public access prevention enabled
+        # (individual blobs can be made public even when bucket-level prevention is on)
+        try:
+            blob.make_public()
+            print(f"✅ Blob made public: {blob.public_url}", flush=True)
+            return blob.public_url
+        except Exception as public_error:
+            # If making public fails (e.g., org policy), generate a signed URL instead
+            print(f"⚠️ Could not make blob public (may be restricted by org policy): {public_error}", flush=True)
+            print(f"ℹ️ Using signed URL instead (valid for 1 year)", flush=True)
+            
+            # Generate signed URL that's valid for 1 year
+            from datetime import timedelta
+            url = blob.generate_signed_url(
+                expiration=timedelta(days=365),
+                method='GET'
+            )
+            return url
+        
+    except Exception as e:
+        print(f"❌ GCS upload failed: {e}", flush=True)
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Failed to upload to cloud storage: {str(e)}")
 
 @router.post("/image")
 async def upload_image(
