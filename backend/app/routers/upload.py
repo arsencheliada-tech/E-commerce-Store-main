@@ -13,6 +13,8 @@ GCS_BUCKET_NAME = os.getenv("GCS_BUCKET_NAME", "")  # Set via environment variab
 USE_GCS = bool(GCS_BUCKET_NAME)  # Use GCS if bucket name is set
 
 # Create uploads directory if it doesn't exist (for local dev fallback)
+if not os.path.exists(UPLOAD_DIR):
+    os.makedirs(UPLOAD_DIR)
 
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5MB
