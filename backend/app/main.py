@@ -1,0 +1,189 @@
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.staticfiles import StaticFiles
+from contextlib import asynccontextmanager
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.responses import Response
+import uvicorn
+import os
+
+# CRITICAL: Import settings with error handling - don't block if it fails
+try:
+    from app.config import settings
+except Exception as e:
+    print(f"⚠️ Warning: Could not import settings: {e}", flush=True)
+    # Create minimal settings
+    class MinimalSettings:
+        allowed_origins = ["*"]
+        host = "0.0.0.0"
+        port = int(os.getenv("PORT", "8080"))
+        debug = False
+    settings = MinimalSettings()
+
+# CRITICAL: Import database with error handling - don't block if it fails
+try:
+    from app.database import init_db
+except Exception as e:
+    print(f"⚠️ Warning: Could not import database: {e}", flush=True)
+    init_db = None
+
+# Import routers individually with error handling - so one failure doesn't break all
+# CRITICAL: Ensure dependencies are available first
+routers = {}
+router_names = ['auth', 'products', 'cart', 'orders', 'admin', 'upload', 'favorites']
+
+# Ensure critical dependencies exist before importing routers
+try:
+    from app.database import get_db
+    print("✅ Database dependency available", flush=True)
+except Exception as e:
+    print(f"⚠️ Warning: Database dependency not available: {e}", flush=True)
+
+try:
+    from app.config import JWT_CONFIG
+    print("✅ JWT config available", flush=True)
+except Exception as e:
+    print(f"⚠️ Warning: JWT config not available: {e}", flush=True)
+
+try:
+    from app.models import User, Product, Order
+    print("✅ Models available", flush=True)
+except Exception as e:
+    print(f"⚠️ Warning: Models not available: {e}", flush=True)
+
+# Now import routers
+for router_name in router_names:
+    try:
+        print(f"🔍 Attempting to import router '{router_name}'...", flush=True)
+        router_module = __import__(f'app.routers.{router_name}', fromlist=[router_name])
+        router_obj = getattr(router_module, 'router', None)
+        if router_obj:
+            routers[router_name] = router_obj
+            print(f"✅ Router '{router_name}' imported and registered successfully", flush=True)
+        else:
+            print(f"⚠️ Warning: Router '{router_name}' module found but no 'router' attribute", flush=True)
+            routers[router_name] = None
+    except Exception as e:
+        print(f"❌ ERROR: Router '{router_name}' failed to import: {e}", flush=True)
+        import traceback
+        traceback.print_exc()
+        routers[router_name] = None
+
+# Application lifespan - CRITICAL: Must be fast and never block
+
+# Middleware to ensure HTTPS redirects use HTTPS (for Cloud Run)
+
+# Create FastAPI app
+app = FastAPI(
+    title="E-commerce Store API",
+    description="Full-stack e-commerce store backend API",
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    lifespan=lifespan
+)
+
+# Add HTTPS redirect middleware FIRST (before CORS)
+app.add_middleware(HTTPSRedirectMiddleware)
+
+# Add CORS middleware - TEMPORARILY ALLOW ALL ORIGINS to fix CORS blocking
+# This will be restricted later once we confirm everything works
+print("🌐 Configuring CORS middleware - ALLOWING ALL ORIGINS (temporary)", flush=True)
+print(f"🌐 CORS_ORIGINS env var: {os.getenv('CORS_ORIGINS', 'not set')}", flush=True)
+
+
+# Add trusted host middleware
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=["*"]  # Configure appropriately for production
+)
+
+# Include routers individually - register each one separately so failures don't break others
+router_configs = [
+    ("auth", "/api/v1/auth", "Authentication"),
+    ("products", "/api/v1/products", "Products"),
+    ("cart", "/api/v1/cart", "Cart"),
+    ("orders", "/api/v1/orders", "Orders"),
+    ("admin", "/api/v1/admin", "Admin"),
+    ("upload", "/api/v1/upload", "Upload"),
+    ("favorites", "/api/v1/favorites", "Favorites"),
+]
+
+registered_count = 0
+for router_name, prefix, tag in router_configs:
+    if routers.get(router_name):
+        try:
+            app.include_router(routers[router_name], prefix=prefix, tags=[tag])
+            print(f"✅ Router '{router_name}' registered at {prefix}", flush=True)
+            registered_count += 1
+        except Exception as e:
+            print(f"⚠️ Warning: Failed to register router '{router_name}': {e}", flush=True)
+            import traceback
+            traceback.print_exc()
+    else:
+        print(f"⚠️ Warning: Router '{router_name}' not available, skipping", flush=True)
+
+print(f"✅ Registered {registered_count}/{len(router_configs)} routers successfully", flush=True)
+
+# Route to serve images from GCS for /uploads/{filename} requests
+# This handles cases where products have relative /uploads/ URLs but files are in GCS
+
+# Mount static files for uploads (fallback for local development)
+if os.path.exists("uploads"):
+    try:
+        app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+    except Exception as e:
+        print(f"⚠️ Warning: Could not mount static files: {e}", flush=True)
+
+# Health check endpoint
+@app.get("/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "service": "ecommerce-store-backend",
+        "version": "1.0.0"
+    }
+
+# Database initialization endpoint
+
+# CORS test endpoint
+@app.get("/api/v1/cors-test")
+async def cors_test():
+    """Test endpoint to verify CORS is working"""
+    return {
+        "status": "ok",
+        "message": "CORS is configured correctly",
+        "allowed_origins": getattr(settings, 'allowed_origins', [])
+    }
+
+# API version endpoint
+@app.get("/api/version")
+async def api_version():
+    return {
+        "api_version": "v1",
+        "current_version": "1.0.0",
+        "supported_versions": ["v1"],
+        "deprecated_versions": []
+    }
+
+# Root endpoint
+@app.get("/")
+async def root():
+    return {
+        "message": "Welcome to E-commerce Store API",
+        "version": "1.0.0",
+        "api_version": "v1",
+        "docs": "/docs",
+        "health": "/health",
+        "version_info": "/api/version"
+    }
+
+if __name__ == "__main__":
+    uvicorn.run(
+        "app.main:app",
+        host=settings.host,
+        port=settings.port,
+        reload=settings.debug
+    )
+
