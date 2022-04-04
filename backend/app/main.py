@@ -73,6 +73,19 @@ for router_name in router_names:
 # Application lifespan - CRITICAL: Must be fast and never block
 
 # Middleware to ensure HTTPS redirects use HTTPS (for Cloud Run)
+class HTTPSRedirectMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        # Check if request is behind a proxy (Cloud Run sets X-Forwarded-Proto)
+        if request.headers.get("X-Forwarded-Proto") == "https":
+            # Force the request URL to use HTTPS
+            request.scope["scheme"] = "https"
+        elif request.url.scheme == "http" and "X-Forwarded-Proto" in request.headers:
+            # If behind proxy and X-Forwarded-Proto is set, use it
+            proto = request.headers.get("X-Forwarded-Proto", "https")
+            request.scope["scheme"] = proto
+        
+        response = await call_next(request)
+        return response
 
 # Create FastAPI app
 app = FastAPI(
