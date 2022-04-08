@@ -13,6 +13,15 @@ print(f"📋 Python path: {sys.path}", flush=True)
 print(f"🌐 PORT environment variable: {os.getenv('PORT', 'not set')}", flush=True)
 
 # CRITICAL: Import uvicorn first - it's the most reliable
+try:
+    print("🔍 Step 1: Importing uvicorn...", flush=True)
+    import uvicorn
+    print("✅ uvicorn imported", flush=True)
+except Exception as e:
+    print(f"❌ CRITICAL: Cannot import uvicorn: {e}", flush=True)
+    import traceback
+    traceback.print_exc()
+    sys.exit(1)
 
 # Try importing the app module with detailed error reporting
 try:
