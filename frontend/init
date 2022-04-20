@@ -12,7 +12,11 @@ const state = {
   ready: false,
 };
 
-
+function ensureDir(dir) {
+  try {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  } catch (_) {}
+}
 
 
 
