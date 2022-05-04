@@ -51,6 +51,15 @@ export const endpoints = {
   },
   
   // Products
+  products: {
+    list: '/api/v1/products/',  // Add trailing slash to avoid redirect
+    detail: (id) => `/api/v1/products/${id}`,
+    categories: '/api/v1/products/categories',
+    featured: '/api/v1/products/featured',
+    search: '/api/v1/products/search/suggestions',
+  },
+  
+  // Cart
   cart: {
     get: '/api/v1/cart',
     add: '/api/v1/cart/add',
