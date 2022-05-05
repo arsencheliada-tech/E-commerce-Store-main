@@ -65,7 +65,13 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  
+  const logout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('loginError'); // Clear any stored errors
+    setUser(null);
+    setError(null);
+    // Note: Favorites are now stored in the database and persist across sessions
+  };
 
   const clearError = () => {
     setError(null);
