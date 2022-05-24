@@ -13,7 +13,17 @@ const ForgotPassword = () => {
     setError('');
     setMessage('');
 
-    
+    try {
+      // Simulate API call for password reset
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // For demo purposes, just show success message
+      setMessage('Password reset instructions have been sent to your email address.');
+    } catch (error) {
+      setError('Failed to send password reset email. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
