@@ -72,7 +72,15 @@ const Login = () => {
                     <p className="text-sm text-red-700 mt-1">{error}</p>
                   </div>
                 </div>
-                
+                <button
+                  onClick={clearError}
+                  className="flex-shrink-0 ml-4 text-red-500 hover:text-red-700 transition-colors"
+                  title="Dismiss error"
+                >
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
               </div>
             </div>
           )}
