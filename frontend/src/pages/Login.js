@@ -88,7 +88,23 @@ const Login = () => {
           <form className="space-y-6" onSubmit={handleSubmit}>
             
 
-            
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                Password
+              </label>
+              <div className="mt-1">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                  value={formData.password}
+                  onChange={handleInputChange}
+                  className="input-field"
+                />
+              </div>
+            </div>
 
             <div className="flex items-center justify-between">
               <div className="flex items-center">
