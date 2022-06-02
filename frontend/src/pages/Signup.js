@@ -74,7 +74,23 @@ const Signup = () => {
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              
+              <div>
+                <label htmlFor="firstName" className="block text-sm font-medium text-gray-700">
+                  First Name
+                </label>
+                <div className="mt-1">
+                  <input
+                    id="firstName"
+                    name="firstName"
+                    type="text"
+                    autoComplete="given-name"
+                    required
+                    value={formData.firstName}
+                    onChange={handleInputChange}
+                    className="input-field"
+                  />
+                </div>
+              </div>
 
               <div>
                 <label htmlFor="lastName" className="block text-sm font-medium text-gray-700">
