@@ -86,7 +86,23 @@ const Login = () => {
           )}
           
           <form className="space-y-6" onSubmit={handleSubmit}>
-            
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+                Email address
+              </label>
+              <div className="mt-1">
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  className="input-field"
+                />
+              </div>
+            </div>
 
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700">
