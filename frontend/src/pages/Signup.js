@@ -147,7 +147,23 @@ const Signup = () => {
               </div>
             </div>
 
-            
+            <div>
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
+                Confirm Password
+              </label>
+              <div className="mt-1">
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  value={formData.confirmPassword}
+                  onChange={handleInputChange}
+                  className="input-field"
+                />
+              </div>
+            </div>
 
             <div>
               <button
