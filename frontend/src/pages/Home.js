@@ -83,7 +83,20 @@ const Home = () => {
             <div className="hidden lg:block">
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary-400 to-primary-600 rounded-3xl transform rotate-6"></div>
-                
+                <div className="relative bg-white rounded-3xl p-8 shadow-strong">
+                  <div className="grid grid-cols-2 gap-4">
+                    {heroCategories.map((category, index) => (
+                      <div
+                        key={category.name}
+                        className={`${category.color} rounded-2xl p-6 text-white text-center transform hover:scale-105 transition-transform duration-300`}
+                        style={{ animationDelay: `${index * 100}ms` }}
+                      >
+                        <div className="text-4xl mb-2">{category.icon}</div>
+                        <div className="font-semibold">{category.name}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
