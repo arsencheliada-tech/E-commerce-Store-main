@@ -117,7 +117,31 @@ const Home = () => {
 
       {/* Featured Products Section */}
       <section className="py-16">
-        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                Featured Products
+              </h2>
+              <p className="text-lg text-gray-600">
+                Handpicked products that our customers love
+              </p>
+            </div>
+            <Link
+              to="/products"
+              className="btn-primary inline-flex items-center space-x-2"
+            >
+              <span>View All</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* CTA Section */}
