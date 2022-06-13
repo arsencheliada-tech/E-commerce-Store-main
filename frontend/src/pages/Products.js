@@ -185,7 +185,28 @@ const Products = () => {
             </div>
 
             {/* View Mode Toggle */}
-            
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={() => setViewMode('grid')}
+                className={`p-2 rounded-lg border ${
+                  viewMode === 'grid'
+                    ? 'bg-primary-600 text-white border-primary-600'
+                    : 'border-gray-300 hover:bg-gray-50'
+                }`}
+              >
+                <Grid size={20} />
+              </button>
+              <button
+                onClick={() => setViewMode('list')}
+                className={`p-2 rounded-lg border ${
+                  viewMode === 'list'
+                    ? 'bg-primary-600 text-white border-primary-600'
+                    : 'border-gray-300 hover:bg-gray-50'
+                }`}
+              >
+                <List size={20} />
+              </button>
+            </div>
 
             {/* Filters Toggle */}
             <button
