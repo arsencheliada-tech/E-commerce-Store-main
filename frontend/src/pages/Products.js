@@ -302,7 +302,27 @@ const Products = () => {
                 </div>
 
                 {/* Sort */}
-                
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Sort By
+                  </label>
+                  <select
+                    value={`${sortBy}-${sortOrder}`}
+                    onChange={(e) => {
+                      const [field, order] = e.target.value.split('-');
+                      setSortBy(field);
+                      setSortOrder(order);
+                      handleFilterChange();
+                    }}
+                    className="input-field"
+                  >
+                    <option value="name-asc">Name A-Z</option>
+                    <option value="name-desc">Name Z-A</option>
+                    <option value="price-asc">Price Low to High</option>
+                    <option value="price-desc">Price High to Low</option>
+                    <option value="rating-desc">Highest Rated</option>
+                  </select>
+                </div>
               </div>
 
               {/* Clear Filters */}
