@@ -194,7 +194,23 @@ const ProductDetail = () => {
 
             {product.stock > 0 && (
               <div className="space-y-4">
-                
+                <div className="flex items-center space-x-4">
+                  <label htmlFor="quantity" className="text-sm font-medium text-gray-700">
+                    Quantity:
+                  </label>
+                  <select
+                    id="quantity"
+                    value={quantity}
+                    onChange={(e) => setQuantity(parseInt(e.target.value))}
+                    className="input-field w-20"
+                  >
+                    {[...Array(Math.min(10, product.stock))].map((_, i) => (
+                      <option key={i + 1} value={i + 1}>
+                        {i + 1}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
                 <div className="flex space-x-4">
                   
