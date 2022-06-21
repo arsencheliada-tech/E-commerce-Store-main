@@ -213,7 +213,23 @@ const ProductDetail = () => {
                 </div>
 
                 <div className="flex space-x-4">
-                  
+                  <button
+                    onClick={handleAddToCart}
+                    disabled={addingToCart}
+                    className="flex-1 btn-primary py-3 text-lg font-medium flex items-center justify-center space-x-2"
+                  >
+                    {addingToCart ? (
+                      <>
+                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                        <span>Adding...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingCart size={20} />
+                        <span>Add to Cart</span>
+                      </>
+                    )}
+                  </button>
 
                   {/* Favorite Button - Only show when logged in */}
                   
