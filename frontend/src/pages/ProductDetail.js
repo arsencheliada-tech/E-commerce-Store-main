@@ -232,7 +232,22 @@ const ProductDetail = () => {
                   </button>
 
                   {/* Favorite Button - Only show when logged in */}
-                  
+                  {isAuthenticated && (
+                    <button 
+                      onClick={handleToggleFavorite}
+                      className={`p-3 border rounded-lg transition-colors ${
+                        isFavorited 
+                          ? 'border-red-500 bg-red-50 text-red-600 hover:bg-red-100' 
+                          : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+                      }`}
+                      title={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
+                    >
+                      <Heart 
+                        size={20} 
+                        className={isFavorited ? 'fill-current' : ''} 
+                      />
+                    </button>
+                  )}
                 </div>
               </div>
             )}
