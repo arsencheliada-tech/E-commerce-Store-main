@@ -1,0 +1,143 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { Star, ShoppingCart, Heart } from 'lucide-react';
+import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { api, endpoints } from '../api/api';
+
+const ProductCard = ({ product }) => {
+  const { addToCart } = useCart();
+  const { isAuthenticated } = useAuth();
+  const [isAdding, setIsAdding] = useState(false);
+  const [isFavorited, setIsFavorited] = useState(false);
+  const [imageError, setImageError] = useState(false);
+
+  // Check if product is favorited on component mount
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setIsFavorited(false);
+      return;
+    }
+
+    const checkFavorite = async () => {
+      try {
+        const response = await api.get(endpoints.favorites.check(product.id));
+        setIsFavorited(response.data.is_favorited);
+      } catch (error) {
+        console.error('Failed to check favorite status:', error);
+        setIsFavorited(false);
+      }
+    };
+
+    checkFavorite();
+  }, [product.id, isAuthenticated]);
+
+  
+
+  const handleAddToCart = async () => {
+    if (!isAuthenticated) {
+      // Redirect to login if not authenticated
+      window.location.href = '/login';
+      return;
+    }
+
+    setIsAdding(true);
+    try {
+      await addToCart(product.id, 1);
+    } catch (error) {
+      console.error('Failed to add to cart:', error);
+    } finally {
+      setIsAdding(false);
+    }
+  };
+
+  const formatPrice = (price) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(price);
+  };
+
+  
+
+  return (
+    <div className="product-card group">
+      {/* Product Image */}
+      <div className="relative overflow-hidden bg-gray-100">
+        <Link to={`/products/${product.id}`}>
+          
+        </Link>
+        
+        {/* Wishlist Button - Only show when logged in */}
+        
+        
+        {/* Stock Badge */}
+        {product.stock <= 10 && product.stock > 0 && (
+          <span className="absolute top-2 left-2 badge badge-warning">
+            Low Stock
+          </span>
+        )}
+        {product.stock === 0 && (
+          <span className="absolute top-2 left-2 badge badge-error">
+            Out of Stock
+          </span>
+        )}
+      </div>
+
+      {/* Product Info */}
+      <div className="p-4">
+        {/* Category */}
+        <div className="text-xs text-primary-600 font-medium mb-1">
+          {product.category}
+        </div>
+
+        {/* Product Name */}
+        <Link to={`/products/${product.id}`}>
+          <h3 className="font-medium text-gray-900 mb-2 line-clamp-2 hover:text-primary-600 transition-colors">
+            {product.name}
+          </h3>
+        </Link>
+
+        {/* Rating */}
+        {renderRating(product.rating, product.review_count)}
+
+        {/* Price */}
+        <div className="mt-2 mb-3">
+          <span className="text-lg font-bold text-gray-900">
+            {formatPrice(product.price)}
+          </span>
+        </div>
+
+        {/* Add to Cart Button */}
+        <button
+          onClick={handleAddToCart}
+          disabled={isAdding || product.stock === 0}
+          className={`w-full flex items-center justify-center space-x-2 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${
+            product.stock === 0
+              ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+              : 'bg-primary-600 hover:bg-primary-700 text-white hover:shadow-medium'
+          }`}
+        >
+          {isAdding ? (
+            <>
+              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <span>Adding...</span>
+            </>
+          ) : (
+            <>
+              <ShoppingCart size={16} />
+              <span>
+                {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+              </span>
+            </>
+          )}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default ProductCard;
+
+
+
