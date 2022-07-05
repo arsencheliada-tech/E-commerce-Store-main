@@ -127,7 +127,26 @@ const ProductCard = ({ product }) => {
         </Link>
         
         {/* Wishlist Button - Only show when logged in */}
-        
+        {isAuthenticated && (
+          <button 
+            onClick={handleToggleFavorite}
+            className={`absolute top-2 right-2 p-2 rounded-full shadow-soft opacity-0 group-hover:opacity-100 transition-all duration-200 ${
+              isFavorited 
+                ? 'bg-red-500 hover:bg-red-600' 
+                : 'bg-white hover:bg-gray-50'
+            }`}
+            title={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
+          >
+            <Heart 
+              size={16} 
+              className={`${
+                isFavorited 
+                  ? 'text-white fill-current' 
+                  : 'text-gray-600'
+              }`} 
+            />
+          </button>
+        )}
         
         {/* Stock Badge */}
         {product.stock <= 10 && product.stock > 0 && (
