@@ -70,7 +70,16 @@ export const CartProvider = ({ children }) => {
       return removeFromCart(productId);
     }
 
-    
+    try {
+      setError(null);
+      const response = await api.put(endpoints.cart.update(productId), { quantity });
+      setCartItems(response.data.items || []);
+      return { success: true };
+    } catch (error) {
+      const errorMessage = error.response?.data?.detail || 'Failed to update quantity';
+      setError(errorMessage);
+      return { success: false, error: errorMessage };
+    }
   };
 
   
