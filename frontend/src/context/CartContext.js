@@ -82,7 +82,18 @@ export const CartProvider = ({ children }) => {
     }
   };
 
-  
+  const clearCart = async () => {
+    try {
+      setError(null);
+      await api.delete(endpoints.cart.clear);
+      setCartItems([]);
+      return { success: true };
+    } catch (error) {
+      const errorMessage = error.response?.data?.detail || 'Failed to clear cart';
+      setError(errorMessage);
+      return { success: false, error: errorMessage };
+    }
+  };
 
   const getCartTotal = () => {
     return cartItems.reduce((total, item) => total + item.subtotal, 0);
