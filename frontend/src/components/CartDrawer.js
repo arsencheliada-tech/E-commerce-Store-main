@@ -1,0 +1,140 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { X, ShoppingCart, Trash2, Plus, Minus } from 'lucide-react';
+import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+
+const CartDrawer = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const { cartItems, removeFromCart, updateQuantity, getCartTotal, getCartItemCount } = useCart();
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  const handleCheckout = () => {
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
+    setIsOpen(false);
+    navigate('/checkout');
+  };
+
+  const formatPrice = (price) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(price);
+  };
+
+  const cartTotal = getCartTotal();
+  const cartItemCount = getCartItemCount();
+  const tax = cartTotal * 0.08;
+  const shipping = cartTotal >= 50 ? 0 : 5.99;
+  const total = cartTotal + tax + shipping;
+
+  return (
+    <>
+      {/* Cart Toggle Button - Mobile */}
+      
+
+      {/* Cart Drawer */}
+      <div className={`fixed inset-0 z-50 ${isOpen ? 'block' : 'hidden'}`}>
+        {/* Backdrop */}
+        <div
+          className="absolute inset-0 bg-black bg-opacity-50 transition-opacity"
+          onClick={() => setIsOpen(false)}
+        />
+
+        {/* Drawer */}
+        <div className={`absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-strong transform transition-transform duration-300 ${
+          isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}>
+          {/* Header */}
+          
+
+          {/* Cart Items */}
+          <div className="flex-1 overflow-y-auto p-6">
+            {cartItems.length === 0 ? (
+              <div className="text-center py-12">
+                <ShoppingCart size={48} className="mx-auto text-gray-400 mb-4" />
+                <h3 className="text-lg font-medium text-gray-900 mb-2">Your cart is empty</h3>
+                <p className="text-gray-500 mb-6">Add some products to get started</p>
+                <button
+                  onClick={() => {
+                    setIsOpen(false);
+                    navigate('/products');
+                  }}
+                  className="btn-primary"
+                >
+                  Browse Products
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {cartItems.map((item) => (
+                  <div key={item.product_id} className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                    {/* Product Image */}
+                    
+
+                    {/* Product Info */}
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-sm font-medium text-gray-900 truncate">
+                        {item.name}
+                      </h4>
+                      <p className="text-sm text-gray-500">
+                        {formatPrice(item.price)}
+                      </p>
+                    </div>
+
+                    {/* Quantity Controls */}
+                    
+
+                    {/* Remove Button */}
+                    <button
+                      onClick={() => removeFromCart(item.product_id)}
+                      className="p-2 text-gray-400 hover:text-accent-600 transition-colors"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Cart Summary */}
+          {cartItems.length > 0 && (
+            <div className="border-t border-gray-200 p-6 space-y-4">
+              {/* Summary Details */}
+              
+
+              {/* Checkout Button */}
+              <button
+                onClick={handleCheckout}
+                className="w-full btn-primary py-3 text-lg font-medium"
+              >
+                Proceed to Checkout
+              </button>
+
+              {/* Continue Shopping */}
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  navigate('/products');
+                }}
+                className="w-full btn-secondary py-3 text-lg font-medium"
+              >
+                Continue Shopping
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default CartDrawer;
+
+
+
