@@ -50,7 +50,15 @@ const CartDrawer = () => {
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}>
           {/* Header */}
-          
+          <div className="flex items-center justify-between p-6 border-b border-gray-200">
+            <h2 className="text-xl font-semibold text-gray-900">Shopping Cart</h2>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="p-2 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <X size={24} />
+            </button>
+          </div>
 
           {/* Cart Items */}
           <div className="flex-1 overflow-y-auto p-6">
