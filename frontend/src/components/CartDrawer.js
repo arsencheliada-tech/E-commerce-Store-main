@@ -124,7 +124,31 @@ const CartDrawer = () => {
           {cartItems.length > 0 && (
             <div className="border-t border-gray-200 p-6 space-y-4">
               {/* Summary Details */}
-              
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm text-gray-600">
+                  <span>Subtotal</span>
+                  <span>{formatPrice(cartTotal)}</span>
+                </div>
+                <div className="flex justify-between text-sm text-gray-600">
+                  <span>Tax (8%)</span>
+                  <span>{formatPrice(tax)}</span>
+                </div>
+                <div className="flex justify-between text-sm text-gray-600">
+                  <span>Shipping</span>
+                  <span>{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
+                </div>
+                {shipping > 0 && (
+                  <div className="text-xs text-primary-600">
+                    Spend ${(50 - cartTotal).toFixed(2)} more for free shipping
+                  </div>
+                )}
+                <div className="border-t border-gray-200 pt-2">
+                  <div className="flex justify-between text-lg font-semibold text-gray-900">
+                    <span>Total</span>
+                    <span>{formatPrice(total)}</span>
+                  </div>
+                </div>
+              </div>
 
               {/* Checkout Button */}
               <button
