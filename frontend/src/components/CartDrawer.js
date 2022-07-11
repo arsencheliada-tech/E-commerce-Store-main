@@ -35,7 +35,17 @@ const CartDrawer = () => {
   return (
     <>
       {/* Cart Toggle Button - Mobile */}
-      
+      <button
+        onClick={() => setIsOpen(true)}
+        className="fixed bottom-4 right-4 z-40 md:hidden bg-primary-600 text-white p-4 rounded-full shadow-strong"
+      >
+        <ShoppingCart size={24} />
+        {cartItemCount > 0 && (
+          <span className="absolute -top-1 -right-1 bg-accent-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+            {cartItemCount > 99 ? '99+' : cartItemCount}
+          </span>
+        )}
+      </button>
 
       {/* Cart Drawer */}
       <div className={`fixed inset-0 z-50 ${isOpen ? 'block' : 'hidden'}`}>
