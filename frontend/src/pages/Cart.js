@@ -104,7 +104,21 @@ const Cart = () => {
                 </div>
               </div>
 
-              
+              <div className="space-y-3">
+                <button
+                  onClick={() => navigate('/checkout')}
+                  className="w-full btn-primary py-3 text-lg font-medium"
+                >
+                  Proceed to Checkout
+                </button>
+                
+                <Link
+                  to="/products"
+                  className="w-full btn-secondary py-3 text-lg font-medium text-center block"
+                >
+                  Continue Shopping
+                </Link>
+              </div>
             </div>
           </div>
         </div>
