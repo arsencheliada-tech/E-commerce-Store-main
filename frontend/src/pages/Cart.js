@@ -44,7 +44,23 @@ const Cart = () => {
                       <p className="text-gray-500">{formatPrice(item.price)} each</p>
                     </div>
                     
-                    
+                    <div className="flex items-center space-x-2">
+                      <button
+                        onClick={() => updateQuantity(item.product_id, item.quantity - 1)}
+                        className="p-1 text-gray-400 hover:text-gray-600 transition-colors"
+                      >
+                        <Minus size={16} />
+                      </button>
+                      <span className="text-lg font-medium text-gray-900 w-12 text-center">
+                        {item.quantity}
+                      </span>
+                      <button
+                        onClick={() => updateQuantity(item.product_id, item.quantity + 1)}
+                        className="p-1 text-gray-400 hover:text-gray-600 transition-colors"
+                      >
+                        <Plus size={16} />
+                      </button>
+                    </div>
                     
                     <div className="text-right">
                       <p className="text-lg font-medium text-gray-900">
