@@ -1,0 +1,167 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { Heart, ShoppingCart, Star } from 'lucide-react';
+import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { api, endpoints } from '../api/api';
+
+const Favorites = () => {
+  const [favoriteProducts, setFavoriteProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [failedImages, setFailedImages] = useState(new Set());
+  const { addToCart } = useCart();
+  const { isAuthenticated } = useAuth();
+  const [isAdding, setIsAdding] = useState({});
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      loadFavoriteProducts();
+    }
+    
+    // Listen for favorites updates
+    const handleFavoritesUpdate = () => {
+      if (isAuthenticated) {
+        loadFavoriteProducts();
+      }
+    };
+    
+    window.addEventListener('favoritesUpdated', handleFavoritesUpdate);
+    
+    return () => {
+      window.removeEventListener('favoritesUpdated', handleFavoritesUpdate);
+    };
+  }, [isAuthenticated]);
+
+  const loadFavoriteProducts = async () => {
+    if (!isAuthenticated) {
+      setFavoriteProducts([]);
+      setLoading(false);
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const response = await api.get(endpoints.favorites.list);
+      setFavoriteProducts(response.data || []);
+    } catch (error) {
+      console.error('Failed to load favorite products:', error);
+      setFavoriteProducts([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  
+
+  const handleAddToCart = async (product) => {
+    if (!isAuthenticated) {
+      window.location.href = '/login';
+      return;
+    }
+
+    setIsAdding(prev => ({ ...prev, [product.id]: true }));
+    try {
+      await addToCart(product.id, 1);
+    } catch (error) {
+      console.error('Failed to add to cart:', error);
+    } finally {
+      setIsAdding(prev => ({ ...prev, [product.id]: false }));
+    }
+  };
+
+  const formatPrice = (price) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(price);
+  };
+
+  
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary-600"></div>
+      </div>
+    );
+  }
+
+  
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">My Favorites</h1>
+          <p className="text-gray-600">
+            {favoriteProducts.length} favorite product{favoriteProducts.length !== 1 ? 's' : ''}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {favoriteProducts.map((product) => (
+            <div key={product.id} className="product-card group">
+              {/* Product Image */}
+              <div className="relative overflow-hidden bg-gray-100">
+                <Link to={`/products/${product.id}`}>
+                  
+                </Link>
+                
+                {/* Remove from Favorites Button */}
+                <button 
+                  onClick={() => handleToggleFavorite(product.id)}
+                  className="absolute top-2 right-2 p-2 bg-red-500 rounded-full shadow-soft opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-red-600"
+                  title="Remove from favorites"
+                >
+                  <Heart size={16} className="text-white fill-current" />
+                </button>
+                
+                {/* Stock Badge */}
+                {product.stock <= 10 && product.stock > 0 && (
+                  <span className="absolute top-2 left-2 badge badge-warning">
+                    Low Stock
+                  </span>
+                )}
+                {product.stock === 0 && (
+                  <span className="absolute top-2 left-2 badge badge-error">
+                    Out of Stock
+                  </span>
+                )}
+              </div>
+
+              {/* Product Info */}
+              <div className="p-4">
+                {/* Category */}
+                <div className="text-xs text-primary-600 font-medium mb-1">
+                  {product.category}
+                </div>
+
+                {/* Product Name */}
+                <Link to={`/products/${product.id}`}>
+                  <h3 className="font-medium text-gray-900 mb-2 line-clamp-2 hover:text-primary-600 transition-colors">
+                    {product.name}
+                  </h3>
+                </Link>
+
+                {/* Rating */}
+                {renderRating(product.rating, product.review_count)}
+
+                {/* Price */}
+                <div className="mt-2 mb-3">
+                  <span className="text-lg font-bold text-gray-900">
+                    {formatPrice(product.price)}
+                  </span>
+                </div>
+
+                {/* Add to Cart Button */}
+                
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Favorites;
