@@ -97,7 +97,20 @@ const Favorites = () => {
     );
   }
 
-  
+  if (favoriteProducts.length === 0) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <Heart size={64} className="mx-auto text-gray-400 mb-4" />
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">No favorites yet</h2>
+          <p className="text-gray-600 mb-6">Start adding products to your favorites!</p>
+          <Link to="/products" className="btn-primary">
+            Browse Products
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
