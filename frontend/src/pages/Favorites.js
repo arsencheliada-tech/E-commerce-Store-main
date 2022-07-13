@@ -51,7 +51,18 @@ const Favorites = () => {
     }
   };
 
-  
+  const handleToggleFavorite = async (productId) => {
+    try {
+      await api.delete(endpoints.favorites.remove(productId));
+      setFavoriteProducts(prev => prev.filter(product => product.id !== productId));
+      
+      // Dispatch custom event to update header count
+      window.dispatchEvent(new CustomEvent('favoritesUpdated'));
+    } catch (error) {
+      console.error('Failed to remove favorite:', error);
+      // Optionally show error message to user
+    }
+  };
 
   const handleAddToCart = async (product) => {
     if (!isAuthenticated) {
