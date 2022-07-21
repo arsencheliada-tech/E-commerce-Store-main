@@ -199,7 +199,29 @@ const Favorites = () => {
                 </div>
 
                 {/* Add to Cart Button */}
-                
+                <button
+                  onClick={() => handleAddToCart(product)}
+                  disabled={isAdding[product.id] || product.stock === 0}
+                  className={`w-full flex items-center justify-center space-x-2 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${
+                    product.stock === 0
+                      ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                      : 'bg-primary-600 hover:bg-primary-700 text-white hover:shadow-medium'
+                  }`}
+                >
+                  {isAdding[product.id] ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      <span>Adding...</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart size={16} />
+                      <span>
+                        {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+                      </span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           ))}
