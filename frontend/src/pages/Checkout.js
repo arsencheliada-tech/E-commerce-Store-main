@@ -153,7 +153,25 @@ const Checkout = () => {
                 </div>
               )}
 
-              
+              <div className="flex justify-between">
+                {step > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setStep(step - 1)}
+                    className="btn-secondary"
+                  >
+                    Back
+                  </button>
+                )}
+                
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-primary ml-auto"
+                >
+                  {loading ? 'Processing...' : step === 1 ? 'Continue to Payment' : 'Place Order'}
+                </button>
+              </div>
             </form>
           </div>
 
