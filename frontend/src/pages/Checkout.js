@@ -39,7 +39,39 @@ const Checkout = () => {
     });
   };
 
-  
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (step === 1) {
+      setStep(2);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const orderData = {
+        shipping_address: {
+          first_name: formData.firstName,
+          last_name: formData.lastName,
+          address: formData.address,
+          city: formData.city,
+          state: formData.state,
+          zip_code: formData.zipCode,
+          country: 'USA',
+          phone: formData.phone
+        },
+        payment_method: 'credit_card'
+      };
+
+      await api.post(endpoints.orders.create, orderData);
+      await clearCart();
+      navigate('/orders');
+    } catch (error) {
+      console.error('Failed to create order:', error);
+      alert('Failed to create order. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (cartItems.length === 0) {
     return (
