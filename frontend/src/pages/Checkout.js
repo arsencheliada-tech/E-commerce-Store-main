@@ -181,7 +181,34 @@ const Checkout = () => {
                   <h2 className="text-xl font-semibold text-gray-900 mb-4">Payment Information</h2>
                   <p className="text-gray-600 mb-4">This is a demo checkout. No real payment will be processed.</p>
                   
-                  
+                  <div className="space-y-4">
+                    <input
+                      type="text"
+                      placeholder="Card Number"
+                      className="input-field"
+                      disabled
+                    />
+                    <div className="grid grid-cols-3 gap-4">
+                      <input
+                        type="text"
+                        placeholder="MM/YY"
+                        className="input-field"
+                        disabled
+                      />
+                      <input
+                        type="text"
+                        placeholder="CVV"
+                        className="input-field"
+                        disabled
+                      />
+                      <input
+                        type="text"
+                        placeholder="Cardholder Name"
+                        className="input-field"
+                        disabled
+                      />
+                    </div>
+                  </div>
                 </div>
               )}
 
