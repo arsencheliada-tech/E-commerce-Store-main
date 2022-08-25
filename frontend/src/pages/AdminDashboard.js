@@ -106,7 +106,20 @@ const AdminDashboard = () => {
 
           <div className="bg-white rounded-lg shadow-soft p-6">
             <h2 className="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h2>
-            
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3">
+                <div className="w-2 h-2 bg-primary-600 rounded-full"></div>
+                <span className="text-sm text-gray-600">New order received</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <div className="w-2 h-2 bg-success-600 rounded-full"></div>
+                <span className="text-sm text-gray-600">Product inventory updated</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <div className="w-2 h-2 bg-warning-600 rounded-full"></div>
+                <span className="text-sm text-gray-600">Low stock alert</span>
+              </div>
+            </div>
           </div>
         </div>
 
