@@ -149,7 +149,23 @@ const AdminDashboard = () => {
         </div>
 
         {/* Low Stock Alert */}
-        
+        {stats?.low_stock_products > 0 && (
+          <div className="mt-8 bg-warning-50 border border-warning-200 rounded-lg p-6">
+            <div className="flex items-center">
+              <div className="flex-shrink-0">
+                <span className="text-2xl">⚠️</span>
+              </div>
+              <div className="ml-3">
+                <h3 className="text-lg font-medium text-warning-800">
+                  Low Stock Alert
+                </h3>
+                <p className="text-warning-700">
+                  You have {stats.low_stock_products} products with low stock that need attention.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
