@@ -114,7 +114,20 @@ const AdminDashboard = () => {
 
         {/* Quick Actions */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          
+          <div className="bg-white rounded-lg shadow-soft p-6">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
+            <div className="space-y-3">
+              <button className="w-full btn-primary py-2">
+                Add New Product
+              </button>
+              <button className="w-full btn-secondary py-2">
+                View All Orders
+              </button>
+              <button className="w-full btn-secondary py-2">
+                Manage Categories
+              </button>
+            </div>
+          </div>
 
           <div className="bg-white rounded-lg shadow-soft p-6">
             <h2 className="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h2>
