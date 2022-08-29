@@ -85,7 +85,19 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          
+          <div className="bg-white rounded-lg shadow-soft p-6">
+            <div className="flex items-center">
+              <div className="p-3 bg-accent-100 rounded-lg">
+                <span className="text-2xl">💰</span>
+              </div>
+              <div className="ml-4">
+                <p className="text-sm font-medium text-gray-600">Total Revenue</p>
+                <p className="text-2xl font-bold text-gray-900">
+                  ${(stats?.total_revenue || 0).toFixed(2)}
+                </p>
+              </div>
+            </div>
+          </div>
 
           <div className="bg-white rounded-lg shadow-soft p-6">
             <div className="flex items-center">
