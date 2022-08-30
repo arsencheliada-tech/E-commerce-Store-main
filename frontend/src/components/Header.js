@@ -28,7 +28,21 @@ const Header = () => {
     }
   }, [location.pathname, searchParams]);
 
-  
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const trimmedQuery = searchQuery.trim();
+    if (trimmedQuery) {
+      // Navigate to products page with search query
+      // Works from any page - always goes to /products with search
+      navigate(`/products?page=1&limit=12&sort_by=name&sort_order=asc&search=${encodeURIComponent(trimmedQuery)}`);
+      // Clear search bar after searching
+      setSearchQuery('');
+    } else {
+      // If search is empty, navigate to products page without search
+      navigate('/products?page=1&limit=12&sort_by=name&sort_order=asc');
+      setSearchQuery('');
+    }
+  };
 
   const clearSearch = () => {
     setSearchQuery('');
