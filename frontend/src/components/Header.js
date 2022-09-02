@@ -64,7 +64,36 @@ const Header = () => {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   
   // Update favorites count in real-time
-  
+  useEffect(() => {
+    const updateFavoritesCount = async () => {
+      if (!isAuthenticated) {
+        setFavoritesCount(0);
+        return;
+      }
+
+      try {
+        const response = await api.get(endpoints.favorites.list);
+        setFavoritesCount(response.data?.length || 0);
+      } catch (error) {
+        console.error('Failed to get favorites count:', error);
+        setFavoritesCount(0);
+      }
+    };
+
+    // Initial update
+    updateFavoritesCount();
+    
+    // Listen for custom events (when favorites are updated)
+    const handleFavoritesChange = () => {
+      updateFavoritesCount();
+    };
+
+    window.addEventListener('favoritesUpdated', handleFavoritesChange);
+
+    return () => {
+      window.removeEventListener('favoritesUpdated', handleFavoritesChange);
+    };
+  }, [isAuthenticated]);
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-medium border-b border-gray-200">
