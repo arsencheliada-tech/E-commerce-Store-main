@@ -1,0 +1,107 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import ReturnsExchangesModal from './ReturnsExchangesModal';
+import FAQModal from './FAQModal';
+import PrivacyPolicyModal from './PrivacyPolicyModal';
+import TermsOfServiceModal from './TermsOfServiceModal';
+import CookiePolicyModal from './CookiePolicyModal';
+
+const Footer = () => {
+  const [showReturnsModal, setShowReturnsModal] = useState(false);
+  const [showFAQModal, setShowFAQModal] = useState(false);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState(false);
+  const [showCookieModal, setShowCookieModal] = useState(false);
+
+  return (
+    <footer className="bg-gray-900 text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {/* Company Info */}
+          
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase mb-4">
+              Quick Links
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/products" className="text-gray-300 hover:text-white transition-colors">
+                  All Products
+                </Link>
+              </li>
+              <li>
+                <Link to="/products?category=Electronics" className="text-gray-300 hover:text-white transition-colors">
+                  Electronics
+                </Link>
+              </li>
+              <li>
+                <Link to="/products?category=Clothing" className="text-gray-300 hover:text-white transition-colors">
+                  Clothing
+                </Link>
+              </li>
+              <li>
+                <Link to="/products?category=Home%20%26%20Garden" className="text-gray-300 hover:text-white transition-colors">
+                  Home & Garden
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Customer Service */}
+          <div>
+            <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase mb-4">
+              Customer Service
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/orders" className="text-gray-300 hover:text-white transition-colors">
+                  Order Tracking
+                </Link>
+              </li>
+              
+              
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 mt-8 pt-8">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <p className="text-gray-400 text-sm">
+              © 2024 E-commerce Store. All rights reserved.
+            </p>
+            
+          </div>
+        </div>
+      </div>
+
+      {/* Modals */}
+      <ReturnsExchangesModal 
+        isOpen={showReturnsModal} 
+        onClose={() => setShowReturnsModal(false)} 
+      />
+      <FAQModal 
+        isOpen={showFAQModal} 
+        onClose={() => setShowFAQModal(false)} 
+      />
+      <PrivacyPolicyModal 
+        isOpen={showPrivacyModal} 
+        onClose={() => setShowPrivacyModal(false)} 
+      />
+      <TermsOfServiceModal 
+        isOpen={showTermsModal} 
+        onClose={() => setShowTermsModal(false)} 
+      />
+      <CookiePolicyModal 
+        isOpen={showCookieModal} 
+        onClose={() => setShowCookieModal(false)} 
+      />
+    </footer>
+  );
+};
+
+export default Footer;
+
+
+
