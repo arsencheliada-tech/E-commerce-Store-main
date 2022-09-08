@@ -61,7 +61,14 @@ const Footer = () => {
                 </Link>
               </li>
               
-              
+              <li>
+                <button 
+                  onClick={() => setShowFAQModal(true)}
+                  className="text-gray-300 hover:text-white transition-colors text-left"
+                >
+                  FAQ
+                </button>
+              </li>
             </ul>
           </div>
         </div>
