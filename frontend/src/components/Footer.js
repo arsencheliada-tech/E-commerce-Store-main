@@ -60,7 +60,14 @@ const Footer = () => {
                   Order Tracking
                 </Link>
               </li>
-              
+              <li>
+                <button 
+                  onClick={() => setShowReturnsModal(true)}
+                  className="text-gray-300 hover:text-white transition-colors text-left"
+                >
+                  Returns & Exchanges
+                </button>
+              </li>
               <li>
                 <button 
                   onClick={() => setShowFAQModal(true)}
