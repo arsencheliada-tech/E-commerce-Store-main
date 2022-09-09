@@ -85,7 +85,26 @@ const Footer = () => {
             <p className="text-gray-400 text-sm">
               © 2024 E-commerce Store. All rights reserved.
             </p>
-            
+            <div className="flex space-x-6 mt-4 md:mt-0">
+              <button 
+                onClick={() => setShowPrivacyModal(true)}
+                className="text-gray-400 hover:text-white text-sm transition-colors"
+              >
+                Privacy Policy
+              </button>
+              <button 
+                onClick={() => setShowTermsModal(true)}
+                className="text-gray-400 hover:text-white text-sm transition-colors"
+              >
+                Terms of Service
+              </button>
+              <button 
+                onClick={() => setShowCookieModal(true)}
+                className="text-gray-400 hover:text-white text-sm transition-colors"
+              >
+                Cookie Policy
+              </button>
+            </div>
           </div>
         </div>
       </div>
