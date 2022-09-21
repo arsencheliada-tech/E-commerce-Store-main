@@ -1,0 +1,93 @@
+import React, { useState } from 'react';
+
+const FAQModal = ({ isOpen, onClose }) => {
+  const [openItems, setOpenItems] = useState({});
+
+  const toggleItem = (index) => {
+    setOpenItems(prev => ({
+      ...prev,
+      [index]: !prev[index]
+    }));
+  };
+
+  const faqs = [
+    {
+      question: "How do I place an order?",
+      answer: "Simply browse our products, add items to your cart, and proceed to checkout. You'll need to create an account or sign in to complete your purchase."
+    },
+    {
+      question: "What payment methods do you accept?",
+      answer: "We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our encrypted payment gateway."
+    },
+    {
+      question: "How long does shipping take?",
+      answer: "Standard shipping takes 3-5 business days within the country, and 7-14 business days for international orders. Express shipping options are available for faster delivery."
+    },
+    {
+      question: "Can I track my order?",
+      answer: "Yes! Once your order ships, you'll receive a tracking number via email. You can also track your order status in your account dashboard."
+    },
+    {
+      question: "What is your return policy?",
+      answer: "We offer a 30-day return policy for most items. Items must be in original condition with tags attached. Please see our Returns & Exchanges section for full details."
+    },
+    {
+      question: "How do I update my account information?",
+      answer: "Log into your account and go to 'Account Settings' to update your personal information, shipping addresses, and payment methods."
+    },
+    {
+      question: "What if I receive a damaged item?",
+      answer: "If you receive a damaged item, please contact us immediately with photos of the damage. We'll arrange for a replacement or full refund at no cost to you."
+    },
+    {
+      question: "Do you have a mobile app?",
+      answer: "Currently, we don't have a mobile app, but our website is fully responsive and optimized for mobile devices. You can bookmark our site for easy access."
+    }
+  ];
+
+  return (
+    <div className={`fixed inset-0 z-50 overflow-y-auto ${isOpen ? 'block' : 'hidden'}`}>
+      <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div 
+          className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+          onClick={onClose}
+        ></div>
+
+        <span className="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+        <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full max-h-[80vh] overflow-y-auto">
+          <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+            <div className="sm:flex sm:items-start">
+              <div className="mt-3 text-center sm:mt-0 sm:text-left w-full">
+                
+                <div className="mt-2">
+                  <div className="space-y-4">
+                    {faqs.map((faq, index) => (
+                      <div key={index} className="border border-gray-200 rounded-lg">
+                        <button
+                          onClick={() => toggleItem(index)}
+                          className="w-full px-4 py-3 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:bg-gray-50"
+                        >
+                          <span className="font-medium text-gray-900">{faq.question}</span>
+                          
+                        </button>
+                        {openItems[index] && (
+                          <div className="px-4 pb-3">
+                            <p className="text-sm text-gray-600">{faq.answer}</p>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default FAQModal;
