@@ -32,6 +32,10 @@ const FAQModal = ({ isOpen, onClose }) => {
       answer: "We offer a 30-day return policy for most items. Items must be in original condition with tags attached. Please see our Returns & Exchanges section for full details."
     },
     {
+      question: "Do you offer international shipping?",
+      answer: "Yes, we ship to most countries worldwide. International shipping rates and delivery times vary by destination. Check out at checkout for specific rates to your location."
+    },
+    {
       question: "How do I update my account information?",
       answer: "Log into your account and go to 'Account Settings' to update your personal information, shipping addresses, and payment methods."
     },
