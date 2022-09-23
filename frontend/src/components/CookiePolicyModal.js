@@ -68,7 +68,15 @@ const CookiePolicyModal = ({ isOpen, onClose }) => {
 
                   
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">Cookie Retention</h4>
+                    <p>Cookies are typically stored for different periods depending on their purpose:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4 mt-2">
+                      <li>Session cookies: Deleted when you close your browser</li>
+                      <li>Persistent cookies: Remain on your device for a set period or until manually deleted</li>
+                      <li>Essential cookies: Usually retained for the duration of your session</li>
+                    </ul>
+                  </div>
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">Updates to This Policy</h4>
