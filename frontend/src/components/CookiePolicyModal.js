@@ -66,7 +66,15 @@ const CookiePolicyModal = ({ isOpen, onClose }) => {
 
                   
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">Browser-Specific Instructions</h4>
+                    <div className="space-y-2">
+                      <p><strong>Chrome:</strong> Settings → Privacy and security → Cookies and other site data</p>
+                      <p><strong>Firefox:</strong> Options → Privacy & Security → Cookies and Site Data</p>
+                      <p><strong>Safari:</strong> Preferences → Privacy → Manage Website Data</p>
+                      <p><strong>Edge:</strong> Settings → Cookies and site permissions → Cookies and site data</p>
+                    </div>
+                  </div>
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">Cookie Retention</h4>
