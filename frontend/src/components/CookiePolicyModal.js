@@ -87,7 +87,16 @@ const CookiePolicyModal = ({ isOpen, onClose }) => {
                     </ul>
                   </div>
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">Managing Cookies</h4>
+                    <p className="mb-2">You can control and manage cookies in several ways:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>Through your browser settings (most browsers allow you to refuse or delete cookies)</li>
+                      <li>By using our cookie preference center (if available)</li>
+                      <li>By opting out of specific third-party cookies through their respective websites</li>
+                    </ul>
+                    <p className="mt-2 text-sm">Please note that disabling certain cookies may affect the functionality of our website.</p>
+                  </div>
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">Browser-Specific Instructions</h4>
