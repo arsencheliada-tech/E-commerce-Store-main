@@ -36,7 +36,18 @@ const CookiePolicyModal = ({ isOpen, onClose }) => {
                     <p>Cookies are small text files that are placed on your computer or mobile device when you visit our website. They are widely used to make websites work more efficiently and to provide information to website owners.</p>
                   </div>
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">How We Use Cookies</h4>
+                    <p className="mb-2">We use cookies for several purposes:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>To remember your preferences and settings</li>
+                      <li>To keep you signed in to your account</li>
+                      <li>To remember items in your shopping cart</li>
+                      <li>To analyze how our website is used</li>
+                      <li>To improve our website's performance and functionality</li>
+                      <li>To provide personalized content and advertisements</li>
+                    </ul>
+                  </div>
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">Types of Cookies We Use</h4>
