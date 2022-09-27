@@ -45,7 +45,16 @@ const PrivacyPolicyModal = ({ isOpen, onClose }) => {
                     </ul>
                   </div>
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">3. Information Sharing</h4>
+                    <p className="mb-2">We do not sell, trade, or otherwise transfer your personal information to third parties except:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>With service providers who assist us in operating our website and conducting our business</li>
+                      <li>When required by law or to protect our rights</li>
+                      <li>In connection with a business transfer or acquisition</li>
+                      <li>With your explicit consent</li>
+                    </ul>
+                  </div>
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">4. Data Security</h4>
