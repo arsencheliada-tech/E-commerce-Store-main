@@ -35,7 +35,14 @@ const PrivacyPolicyModal = ({ isOpen, onClose }) => {
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">2. How We Use Your Information</h4>
                     <p className="mb-2">We use the information we collect to:</p>
-                    
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>Process and fulfill your orders</li>
+                      <li>Provide customer support and respond to your inquiries</li>
+                      <li>Send you order confirmations, shipping updates, and account notifications</li>
+                      <li>Improve our website, products, and services</li>
+                      <li>Send you marketing communications (with your consent)</li>
+                      <li>Prevent fraud and ensure security</li>
+                    </ul>
                   </div>
 
                   
