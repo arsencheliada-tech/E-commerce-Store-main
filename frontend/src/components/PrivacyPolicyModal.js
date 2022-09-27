@@ -57,7 +57,17 @@ const PrivacyPolicyModal = ({ isOpen, onClose }) => {
                     <p>We use cookies and similar technologies to enhance your browsing experience, analyze site traffic, and personalize content. You can control cookie settings through your browser preferences.</p>
                   </div>
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">6. Your Rights</h4>
+                    <p className="mb-2">You have the right to:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>Access and update your personal information</li>
+                      <li>Request deletion of your account and data</li>
+                      <li>Opt-out of marketing communications</li>
+                      <li>Request a copy of your data</li>
+                      <li>Withdraw consent for data processing</li>
+                    </ul>
+                  </div>
 
                   <div className="bg-blue-50 p-3 rounded-md">
                     <p className="text-blue-800 text-sm">
