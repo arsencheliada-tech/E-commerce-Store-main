@@ -1,0 +1,69 @@
+import React from 'react';
+
+const ReturnsExchangesModal = ({ isOpen, onClose }) => {
+  return (
+    <div className={`fixed inset-0 z-50 overflow-y-auto ${isOpen ? 'block' : 'hidden'}`}>
+      <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div 
+          className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+          onClick={onClose}
+        ></div>
+
+        <span className="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+        <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full">
+          <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+            <div className="sm:flex sm:items-start">
+              <div className="mt-3 text-center sm:mt-0 sm:text-left w-full">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="text-lg leading-6 font-medium text-gray-900">
+                    Returns & Exchanges
+                  </h3>
+                  
+                </div>
+                <div className="mt-2 text-sm text-gray-500 space-y-4">
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">Return Policy</h4>
+                    <ul className="list-disc list-inside space-y-1">
+                      <li>Items can be returned within 30 days of purchase</li>
+                      <li>Items must be in original condition with tags attached</li>
+                      <li>Original receipt or order confirmation required</li>
+                      <li>Return shipping costs are the responsibility of the customer</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">Exchange Policy</h4>
+                    
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">How to Return/Exchange</h4>
+                    <ol className="list-decimal list-inside space-y-1">
+                      <li>Contact our support team via WhatsApp or email</li>
+                      <li>Provide your order number and reason for return/exchange</li>
+                      <li>Receive return authorization and shipping instructions</li>
+                      <li>Package items securely and ship to our return address</li>
+                      <li>Once received, we'll process your return or exchange within 3-5 business days</li>
+                    </ol>
+                  </div>
+
+                  <div className="bg-blue-50 p-3 rounded-md">
+                    <p className="text-blue-800 text-sm">
+                      <strong>Note:</strong> Some items may not be eligible for return due to hygiene reasons (e.g., personal care items, undergarments). Please check product descriptions for return eligibility.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ReturnsExchangesModal;
