@@ -34,7 +34,12 @@ const ReturnsExchangesModal = ({ isOpen, onClose }) => {
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">Exchange Policy</h4>
-                    
+                    <ul className="list-disc list-inside space-y-1">
+                      <li>Exchanges available for different sizes or colors</li>
+                      <li>Exchange requests must be made within 14 days</li>
+                      <li>Price difference will be charged if exchanging for higher value item</li>
+                      <li>Refund will be issued if exchanging for lower value item</li>
+                    </ul>
                   </div>
 
                   <div>
