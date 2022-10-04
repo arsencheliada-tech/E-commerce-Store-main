@@ -26,7 +26,15 @@ const TermsOfServiceModal = ({ isOpen, onClose }) => {
 
                   
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">3. User Accounts</h4>
+                    <p className="mb-2">When you create an account with us, you must provide information that is accurate, complete, and current at all times. You are responsible for:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>Safeguarding the password and all activities under your account</li>
+                      <li>Notifying us immediately of any unauthorized use of your account</li>
+                      <li>Ensuring your account information remains accurate and up-to-date</li>
+                    </ul>
+                  </div>
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">4. Product Information and Pricing</h4>
