@@ -28,7 +28,16 @@ const TermsOfServiceModal = ({ isOpen, onClose }) => {
 
                   
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">4. Product Information and Pricing</h4>
+                    <p className="mb-2">We strive to provide accurate product information and pricing. However:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>Product descriptions and images are for illustrative purposes only</li>
+                      <li>Prices are subject to change without notice</li>
+                      <li>We reserve the right to limit quantities and refuse service</li>
+                      <li>Availability of products is not guaranteed</li>
+                    </ul>
+                  </div>
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">5. Payment Terms</h4>
