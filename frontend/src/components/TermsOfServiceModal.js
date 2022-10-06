@@ -95,7 +95,17 @@ const TermsOfServiceModal = ({ isOpen, onClose }) => {
                     <p>Returns and refunds are subject to our return policy. Items must be returned within 30 days in original condition. Refunds will be processed to the original payment method within 5-10 business days after receiving the returned item.</p>
                   </div>
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">8. Prohibited Uses</h4>
+                    <p className="mb-2">You may not use our website:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>For any unlawful purpose or to solicit others to perform unlawful acts</li>
+                      <li>To violate any international, federal, provincial, or state regulations, rules, laws, or local ordinances</li>
+                      <li>To infringe upon or violate our intellectual property rights or the intellectual property rights of others</li>
+                      <li>To harass, abuse, insult, harm, defame, slander, disparage, intimidate, or discriminate</li>
+                      <li>To submit false or misleading information</li>
+                    </ul>
+                  </div>
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">9. Limitation of Liability</h4>
