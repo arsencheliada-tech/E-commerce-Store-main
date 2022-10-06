@@ -36,7 +36,16 @@ const TermsOfServiceModal = ({ isOpen, onClose }) => {
                     <p>By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.</p>
                   </div>
 
-                  
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2">2. Use License</h4>
+                    <p className="mb-2">Permission is granted to temporarily download one copy of the materials on our website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>Modify or copy the materials</li>
+                      <li>Use the materials for any commercial purpose or for any public display</li>
+                      <li>Attempt to reverse engineer any software contained on the website</li>
+                      <li>Remove any copyright or other proprietary notations from the materials</li>
+                    </ul>
+                  </div>
 
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">3. User Accounts</h4>
