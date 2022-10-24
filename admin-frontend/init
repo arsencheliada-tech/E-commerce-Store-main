@@ -18,7 +18,15 @@ function ensureDir(dir) {
   } catch (_) {}
 }
 
-
+function init(options) {
+  if (state.ready) return state;
+  const opts = options || {};
+  state.env = opts.env || process.env.NODE_ENV || state.env;
+  state.root = opts.root || process.cwd();
+  ensureDir(path.join(state.root, '.tmp'));
+  state.ready = true;
+  return state;
+}
 
 init();
 
