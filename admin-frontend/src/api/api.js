@@ -53,6 +53,12 @@ export const endpoints = {
   // Admin
   admin: {
     stats: '/api/v1/admin/stats',
+    products: {
+      list: '/api/v1/admin/products',
+      create: '/api/v1/admin/products',
+      update: (id) => `/api/v1/admin/products/${id}`,
+      delete: (id) => `/api/v1/admin/products/${id}`,
+    },
     orders: {
       list: '/api/v1/admin/orders',
       detail: (id) => `/api/v1/admin/orders/${id}`,
