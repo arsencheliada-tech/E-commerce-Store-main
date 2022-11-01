@@ -1,0 +1,108 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAdminAuth } from '../context/AdminAuthContext';
+
+const AdminLogin = () => {
+  const [formData, setFormData] = useState({
+    email: '',
+    password: ''
+  });
+  const [loading, setLoading] = useState(false);
+  
+  const { login, error, admin } = useAdminAuth();
+  const navigate = useNavigate();
+
+  // Redirect if already logged in
+  useEffect(() => {
+    if (admin) {
+      navigate('/');
+    }
+  }, [admin, navigate]);
+
+  const handleInputChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      const result = await login(formData.email, formData.password);
+      if (result.success) {
+        navigate('/');
+      }
+    } catch (error) {
+      console.error('Admin login failed:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-red-900 to-red-700 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+      
+
+      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-white py-8 px-4 shadow-2xl sm:rounded-lg sm:px-10">
+          {error && (
+            <div className="mb-4 bg-red-100 border-2 border-red-400 rounded-lg p-4">
+              
+            </div>
+          )}
+          
+          <form className="space-y-6" onSubmit={handleSubmit}>
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+                Admin Email
+              </label>
+              
+            </div>
+
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+                Password
+              </label>
+              
+            </div>
+
+            <div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50"
+              >
+                {loading ? 'Signing in...' : 'Sign in to Admin Panel'}
+              </button>
+            </div>
+          </form>
+
+          <div className="mt-6">
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300" />
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-2 bg-white text-gray-500">Admin Credentials</span>
+              </div>
+            </div>
+
+            <div className="mt-6 bg-red-50 rounded-lg p-4 border border-red-200">
+              <p className="text-sm text-red-800 mb-2 font-medium">Admin Access:</p>
+              <div className="space-y-1 text-sm">
+                <p><strong>Email:</strong> admin@ecommerce.com</p>
+                <p><strong>Password:</strong> admin123</p>
+              </div>
+              <p className="text-xs text-red-600 mt-2">⚠️ Admin access only - Port 5030</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AdminLogin;
