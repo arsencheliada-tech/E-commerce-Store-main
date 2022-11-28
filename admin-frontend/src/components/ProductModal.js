@@ -273,7 +273,25 @@ const ProductModal = ({ isOpen, onClose, onSave, product = null, isEdit = false 
                   </div>
 
                   {/* Image Preview */}
-                  
+                  {imagePreview && (
+                    <div className="mt-4">
+                      <p className="text-sm font-medium text-gray-700 mb-2">Preview:</p>
+                      <div className="relative inline-block">
+                        <img
+                          src={imagePreview}
+                          alt="Preview"
+                          className="w-32 h-32 object-cover rounded-lg border"
+                        />
+                        {imageFile && (
+                          <div className="absolute top-1 right-1 bg-green-500 text-white rounded-full p-1">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                            </svg>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Current Image (for edit mode) */}
                   {isEdit && product?.image_url && !imagePreview && (
