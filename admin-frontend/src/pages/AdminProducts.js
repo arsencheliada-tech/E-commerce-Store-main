@@ -45,7 +45,24 @@ const AdminProducts = () => {
     setIsModalOpen(true);
   };
 
-  
+  const handleSaveProduct = async (productData) => {
+    try {
+      if (editingProduct) {
+        // Update existing product
+        await api.put(endpoints.admin.products.update(editingProduct.id), productData);
+        alert('Product updated successfully!');
+      } else {
+        // Create new product
+        await api.post(endpoints.admin.products.create, productData);
+        alert('Product created successfully!');
+      }
+      fetchProducts(); // Refresh the list
+    } catch (error) {
+      console.error('Error saving product:', error);
+      const errorMessage = error.response?.data?.detail || error.message || 'Failed to save product';
+      throw new Error(errorMessage);
+    }
+  };
 
 
   const handleDeleteProduct = async (productId) => {
