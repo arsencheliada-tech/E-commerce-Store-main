@@ -144,7 +144,20 @@ const AdminProducts = () => {
                         </div>
                       )}
                     </div>
-                    
+                    <div className="flex space-x-2">
+                      <button 
+                        onClick={() => handleEditProduct(product)}
+                        className="text-sm font-medium text-blue-600 cursor-pointer hover:text-blue-900"
+                      >
+                        Edit
+                      </button>
+                      <button 
+                        onClick={() => handleDeleteProduct(product.id)}
+                        className="text-sm font-medium text-red-600 cursor-pointer hover:text-red-900"
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
