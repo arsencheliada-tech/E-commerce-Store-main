@@ -115,7 +115,24 @@ const OrderModal = ({ isOpen, onClose, order, onUpdate }) => {
             <div>
               <h4 className="text-md font-medium text-gray-900 mb-3">Order Summary</h4>
               <div className="bg-gray-50 p-4 rounded-lg">
-                
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Subtotal</span>
+                    <span className="text-gray-900">{formatPrice(order?.subtotal || 0)}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Tax</span>
+                    <span className="text-gray-900">{formatPrice(order?.tax || 0)}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Shipping</span>
+                    <span className="text-gray-900">{formatPrice(order?.shipping || 0)}</span>
+                  </div>
+                  <div className="flex justify-between text-lg font-semibold pt-2 border-t border-gray-200">
+                    <span className="text-gray-900">Total</span>
+                    <span className="text-gray-900">{formatPrice(order?.total || 0)}</span>
+                  </div>
+                </div>
               </div>
             </div>
 
