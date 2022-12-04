@@ -107,7 +107,28 @@ const OrderModal = ({ isOpen, onClose, order, onUpdate }) => {
             <div>
               <h4 className="text-md font-medium text-gray-900 mb-3">Order Items</h4>
               <div className="space-y-3">
-                
+                {order?.items?.map((item, index) => (
+                  <div key={index} className="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg">
+                    <div className="w-12 h-12 bg-gray-200 rounded flex items-center justify-center">
+                      {item.image_url ? (
+                        <img
+                          src={item.image_url}
+                          alt={item.name}
+                          className="w-full h-full object-cover rounded"
+                        />
+                      ) : (
+                        <span className="text-gray-400 text-xs">📦</span>
+                      )}
+                    </div>
+                    <div className="flex-1">
+                      <h5 className="font-medium text-gray-900">{item.name}</h5>
+                      <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
+                    </div>
+                    <span className="font-medium text-gray-900">
+                      {formatPrice(item.subtotal)}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
