@@ -99,7 +99,26 @@ const OrderModal = ({ isOpen, onClose, order, onUpdate }) => {
             <div>
               <h4 className="text-md font-medium text-gray-900 mb-3">Customer Information</h4>
               <div className="bg-gray-50 p-4 rounded-lg">
-                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <p className="text-sm text-gray-500">Name</p>
+                    <p className="text-sm font-medium text-gray-900">{order?.user_name}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">Email</p>
+                    <p className="text-sm font-medium text-gray-900">{order?.user_email}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">Order Date</p>
+                    <p className="text-sm font-medium text-gray-900">
+                      {order?.created_at ? new Date(order.created_at).toLocaleDateString() : 'N/A'}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">Order Total</p>
+                    <p className="text-sm font-medium text-gray-900">{formatPrice(order?.total || 0)}</p>
+                  </div>
+                </div>
               </div>
             </div>
 
