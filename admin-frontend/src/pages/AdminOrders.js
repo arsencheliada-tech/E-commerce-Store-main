@@ -75,7 +75,17 @@ const AdminOrders = () => {
             <li key={order.id}>
               <div className="px-4 py-4 sm:px-6">
                 <div className="flex items-center justify-between">
-                  
+                  <div className="flex items-center">
+                    <div className="flex-shrink-0 h-10 w-10">
+                      <div className="h-10 w-10 rounded-full bg-gray-300 flex items-center justify-center">
+                        <span className="text-sm font-medium text-gray-700">O</span>
+                      </div>
+                    </div>
+                    <div className="ml-4">
+                      <div className="text-sm font-medium text-gray-900">Order #{order.id}</div>
+                      <div className="text-sm text-gray-500">{order.user_name} - {order.user_email}</div>
+                    </div>
+                  </div>
                   <div className="flex items-center space-x-4">
                     <div className="text-sm text-gray-900">${order.total}</div>
                     <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
