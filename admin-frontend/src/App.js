@@ -52,6 +52,14 @@ function AppContent() {
   );
 }
 
-
+function App() {
+  return (
+    <AdminAuthProvider>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <AppContent />
+      </Router>
+    </AdminAuthProvider>
+  );
+}
 
 export default App;
