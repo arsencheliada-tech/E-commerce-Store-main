@@ -60,7 +60,18 @@ const AdminOrders = () => {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Orders Management</h1>
-        
+        <div className="flex space-x-2">
+          <select 
+            onChange={(e) => handleStatusFilter(e.target.value)}
+            className="border border-gray-300 rounded-md px-3 py-2 text-sm cursor-pointer"
+          >
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+          </select>
+        </div>
       </div>
 
       <div className="bg-white shadow overflow-hidden sm:rounded-md">
