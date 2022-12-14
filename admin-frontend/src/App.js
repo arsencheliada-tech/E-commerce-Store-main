@@ -38,7 +38,13 @@ function AppContent() {
             </AdminLayout>
           </ProtectedRoute>
         } />
-        
+        <Route path="/products" element={
+          <ProtectedRoute>
+            <AdminLayout>
+              <AdminProducts />
+            </AdminLayout>
+          </ProtectedRoute>
+        } />
         <Route path="/orders" element={
           <ProtectedRoute>
             <AdminLayout>
